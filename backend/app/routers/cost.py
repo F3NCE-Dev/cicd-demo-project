@@ -5,6 +5,11 @@ from app.dependencies import DBSession
 
 router = APIRouter(prefix="/costs", tags=["Costs"])
 
+@router.get("")
+async def get_costs(db: DBSession):
+    service = CostService(db)
+    return await service.get_costs()
+
 @router.post("", status_code=status.HTTP_201_CREATED)
 async def add_cost(data: Cost, db: DBSession):
     service = CostService(db)

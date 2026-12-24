@@ -2,10 +2,20 @@ from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.models.cost import CostORM
+from app.schemas.cost import CostResponse
 
 class CostService:
     def __init__(self, db: AsyncSession):
         self.db = db
+
+    async def get_costs(self):
+        result = await self.db.execute(select(CostORM))
+        costs = result.scalars().all()
+
+        return [
+            CostResponse.model_validate(cost)
+            for cost in costs
+        ]
 
     async def add_cost(self, name: str, cost: int):
         new_cost = CostORM(name=name, cost=cost)
