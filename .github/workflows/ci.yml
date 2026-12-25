@@ -23,6 +23,9 @@ jobs:
       - name: Start Database
         run: docker compose up -d pg
 
+      - name: Install Test Dependencies
+        run: poetry install --only test
+
       - name: Run Tests
         run: docker compose run --rm backend pytest
 
