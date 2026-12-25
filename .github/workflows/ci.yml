@@ -18,7 +18,7 @@ jobs:
       - name: Prepare .env file
         run: cp .env.example .env
 
-      - name: Build backend
+      - name: Build Backend
         run: docker compose build backend
 
       - name: Start Database
