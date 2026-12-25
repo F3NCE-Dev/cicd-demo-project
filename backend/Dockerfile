@@ -16,5 +16,5 @@ COPY . .
 
 RUN chmod + prestart.sh
 
-ENTRYPOINT [ "./prestash.sh" ]
+ENTRYPOINT [ "./prestart.sh" ]
 CMD ["python", "./run.py"]
