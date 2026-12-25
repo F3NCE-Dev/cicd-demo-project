@@ -14,7 +14,7 @@ RUN poetry install
 
 COPY . .
 
-RUN chmod + prestart.sh
+RUN chmod +x prestart.sh
 
 ENTRYPOINT [ "./prestart.sh" ]
 CMD ["python", "./run.py"]
