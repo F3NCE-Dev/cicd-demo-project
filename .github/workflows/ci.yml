@@ -24,7 +24,7 @@ jobs:
         run: docker compose up -d pg
 
       - name: Run Tests
-        run: docker compose run --rm app pytest
+        run: docker compose run --rm backend pytest
 
       - name: Stop Containers
         if: always()
