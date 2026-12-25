@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - dev
 
 jobs:
   built-and-test:
@@ -29,4 +30,3 @@ jobs:
       - name: Stop Containers
         if: always()
         run: docker compose down -v
-      
