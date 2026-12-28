@@ -5,7 +5,7 @@ services:
     environment:
       DATABASE_URL: postgresql+asyncpg://user:password@pg:5432/app
     ports:
-      - "8000:8000"
+      - "${APP_PORT}:8000"
     depends_on:
       pg:
         condition: service_healthy
