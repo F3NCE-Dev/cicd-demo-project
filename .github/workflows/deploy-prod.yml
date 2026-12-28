@@ -18,5 +18,5 @@ jobs:
         run: docker compose -p deploy-prod down -v
 
       - name: Deploy Project
-        run: APP_PORT=8002 docker compose -p deploy-prod up --build
+        run: APP_PORT=8002 docker compose -p deploy-prod up --build -d
   
