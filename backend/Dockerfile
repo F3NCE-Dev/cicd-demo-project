@@ -17,4 +17,4 @@ COPY . .
 RUN chmod +x prestart.sh
 
 ENTRYPOINT [ "./prestart.sh" ]
-CMD ["python", "./run.py"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
