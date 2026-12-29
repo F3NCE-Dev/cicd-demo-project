@@ -1,8 +1,6 @@
 services:
   backend:
     image: ghcr.io/f3nce-dev/backend:${IMAGE_TAG:-latest}
-    ports:
-      - "${APP_PORT}:8000"
 
   pg:
     ports: !reset []
