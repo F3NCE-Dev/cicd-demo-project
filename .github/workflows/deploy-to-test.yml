@@ -4,9 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-          description: "Image tag (e.g. dev, main, or commit SHA)"
+          description: "GHCR tag to deploy"
           required: true
-          default: "dev"
+          type: choice
+          options:
+            - main
+            - dev
+          default: "main"
 
 jobs:
   deploy-to-test:

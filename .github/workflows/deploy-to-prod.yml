@@ -1,15 +1,19 @@
 name: Deploy To Production
 
 on:
+  push:
+    branches:
+      - prod
   workflow_dispatch:
     inputs:
       image_tag:
-          description: "Image tag (e.g. main, prod, or commit SHA)"
-          required: true
+          description: "Optional SHA for rollback (defaults to 'prod')"
+          required: false
           default: "prod"
 
 jobs:
   deploy-to-prod:
+    if: github.ref != 'refs/heads/dev'
     runs-on: ubuntu-latest
     env:
       APP_PORT: "8002"
@@ -33,7 +37,7 @@ jobs:
 
       - name: Pull image and start stack
         env:
-          IMAGE_TAG: ${{ inputs.image_tag }}
+          IMAGE_TAG: ${{ inputs.image_tag || 'prod' }}
         run: |
           docker compose -p deploy-test -f docker-compose.yml -f docker-compose-prod.yml pull
           docker compose -p deploy-test -f docker-compose.yml -f docker-compose-prod.yml up -d
