@@ -10,4 +10,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+@app.get("/health")
+async def get_health():
+    return {"ok": True}
+
 app.include_router(cost.router)
