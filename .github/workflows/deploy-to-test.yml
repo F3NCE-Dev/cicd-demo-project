@@ -11,6 +11,8 @@ on:
 jobs:
   deploy-to-test:
     runs-on: ubuntu-latest
+    env:
+      APP_PORT: "8001"
     permissions:
       contents: read
       packages: read
@@ -31,15 +33,12 @@ jobs:
 
       - name: Pull image and start stack
         env:
-          APP_PORT: "8001"
           IMAGE_TAG: ${{ inputs.image_tag }}
         run: |
-          docker compose -p deploy-test -f docker-compose.yml -f docker-compose.prod.yml pull
-          docker compose -p deploy-test -f docker-compose.yml -f docker-compose.prod.yml up -d
+          docker compose -p deploy-test -f docker-compose.yml -f docker-compose-prod.yml pull
+          docker compose -p deploy-test -f docker-compose.yml -f docker-compose-prod.yml up -d
 
       - name: Smoke Test
-        env:
-          APP_PORT: "8001"
         run: |
           set -euo pipefail
           URL="http://127.0.0.1:${APP_PORT}/health"
