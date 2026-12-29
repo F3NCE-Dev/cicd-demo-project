@@ -37,11 +37,6 @@ jobs:
           docker compose -p deploy-test -f docker-compose.yml -f docker-compose.prod.yml pull
           docker compose -p deploy-test -f docker-compose.yml -f docker-compose.prod.yml up -d
 
-      - name: Deploy Project
-        env:
-          APP_PORT: 8001
-        run: docker compose -p deploy-test up --build -d
-
       - name: Smoke Test
         env:
           APP_PORT: "8001"
@@ -57,5 +52,3 @@ jobs:
           done
           docker compose -p deploy-test logs --tail=100 backend pg
           exit 1
-
-  
