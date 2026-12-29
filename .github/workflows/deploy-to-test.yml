@@ -2,10 +2,18 @@ name: Deploy To Test
 
 on:
   workflow_dispatch:
+    inputs:
+      image_tag:
+          description: "Image tag (e.g. dev, main, or commit SHA)"
+          required: true
+          default: "dev"
 
 jobs:
   deploy-to-test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
 
     steps:
       - name: Checkout Repository
@@ -13,10 +21,34 @@ jobs:
 
       - name: Prepare .env file
         run: cp .env.example .env
+      
+      - name: Login to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Remove Previous Deploy
-        run: docker compose -p deploy-test down -v
+      - name: Pull image and start stack
+        env:
+          APP_PORT: "8001"
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
+          docker compose -p deploy-test -f docker-compose.yml -f docker-compose.prod.yml pull
+          docker compose -p deploy-test -f docker-compose.yml -f docker-compose.prod.yml up -d
 
-      - name: Deploy Project
-        run: APP_PORT=8001 docker compose -p deploy-test up --build -d
-  
+      - name: Smoke Test
+        env:
+          APP_PORT: "8001"
+        run: |
+          set -euo pipefail
+          URL="http://127.0.0.1:${APP_PORT}/health"
+          for i in $(seq 1 30); do
+            if curl -fsS "$URL" > /dev/null; then
+              echo "OK: $URL"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose -p deploy-test logs --tail=100 backend pg
+          exit 1
