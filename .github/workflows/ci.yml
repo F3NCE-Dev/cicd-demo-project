@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - dev
+      - prod
 
 jobs:
   build-and-test:
@@ -33,7 +34,7 @@ jobs:
 
   push-ghcr:
     needs: build-and-test
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/prod')
     runs-on: ubuntu-latest
     permissions:
       contents: read

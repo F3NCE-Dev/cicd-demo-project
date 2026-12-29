@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-          description: "Image tag (e.g. dev, main, or commit SHA)"
+          description: "Image tag (e.g. main, prod, or commit SHA)"
           required: true
-          default: "main"
+          default: "prod"
 
 jobs:
   deploy-to-prod:
