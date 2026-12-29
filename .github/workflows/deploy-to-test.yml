@@ -15,7 +15,7 @@ jobs:
         run: cp .env.example .env
 
       - name: Remove Previous Deploy
-        run: docker compose -p deploy-test down -v
+        run: docker compose -p deploy-test down
 
       - name: Deploy Project
         run: APP_PORT=8001 docker compose -p deploy-test up --build -d
